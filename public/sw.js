@@ -9,8 +9,6 @@ const RELATIVE_ASSETS = [
   'pdf.worker.min.mjs',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'sample-jee-paper.pdf',
-  'sample-answer-key.pdf',
 ];
 
 self.addEventListener('install', (event) => {

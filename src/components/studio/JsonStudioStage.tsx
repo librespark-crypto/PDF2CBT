@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { generateWithAI } from '@/lib/ai/client';
 import {
   AlertCircle,
   AlertTriangle,
@@ -298,28 +299,14 @@ export function JsonStudioStage({
         }
       }
 
-      const res = await fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'json-assist',
-          projectSummaryJson: jsonText || canonicalString,
-          rawTextInput: aiNotesInput.trim() || undefined,
-          selectedQuestionNumbers: selectedQs.length ? selectedQs : undefined,
-          imagesBase64: imagesBase64.length ? imagesBase64 : undefined,
-          clientConfig: {
-            useServerEnv: settings.ai.mode === 'server-env',
-            baseUrl: settings.ai.baseUrl,
-            model: settings.ai.model,
-            apiKey: settings.ai.apiKey,
-          },
-        }),
+      const result = await generateWithAI({
+        mode: 'json-assist', projectSummaryJson: jsonText || canonicalString,
+        rawTextInput: aiNotesInput.trim() || undefined,
+        selectedQuestionNumbers: selectedQs.length ? selectedQs : undefined,
+        imagesBase64: imagesBase64.length ? imagesBase64 : undefined,
+        clientConfig: settings.ai,
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string; result?: unknown };
-      if (!res.ok || !data.result) {
-        throw new Error(data.error || 'AI generation failed.');
-      }
-      await applyAiOutputPayload(JSON.stringify(data.result));
+      await applyAiOutputPayload(JSON.stringify(result));
     } catch (err) {
       toast(err instanceof Error ? err.message : 'AI request failed.', 'error');
     } finally {
