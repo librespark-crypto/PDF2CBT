@@ -1,29 +1,31 @@
-const CACHE_NAME = 'pdf2cbt-studio-v1';
-const STATIC_ASSETS = [
-  '/',
-  '/create',
-  '/tests',
-  '/analysis',
-  '/settings',
-  '/manifest.webmanifest',
-  '/pdf.worker.min.mjs',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/sample-jee-paper.pdf',
-  '/sample-answer-key.pdf',
+const CACHE_NAME = 'pdf2cbt-studio-v2';
+const RELATIVE_ASSETS = [
+  './',
+  'create/',
+  'tests/',
+  'analysis/',
+  'settings/',
+  'manifest.webmanifest',
+  'pdf.worker.min.mjs',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'sample-jee-paper.pdf',
+  'sample-answer-key.pdf',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
+      const scope = self.registration.scope;
       return Promise.allSettled(
-        STATIC_ASSETS.map((url) =>
-          fetch(url, { cache: 'no-cache' })
+        RELATIVE_ASSETS.map((rel) => {
+          const url = new URL(rel, scope).href;
+          return fetch(url, { cache: 'no-cache' })
             .then((res) => {
               if (res && res.ok) return cache.put(url, res);
             })
-            .catch(() => undefined)
-        )
+            .catch(() => undefined);
+        })
       );
     })
   );
@@ -51,9 +53,9 @@ self.addEventListener('fetch', (event) => {
 
   // Cache-first for immutable Next.js static assets, PDF worker, icons, fonts
   if (
-    url.pathname.startsWith('/_next/static/') ||
-    url.pathname === '/pdf.worker.min.mjs' ||
-    url.pathname.startsWith('/icons/') ||
+    url.pathname.includes('/_next/static/') ||
+    url.pathname.endsWith('/pdf.worker.min.mjs') ||
+    url.pathname.includes('/icons/') ||
     url.pathname.endsWith('.pdf')
   ) {
     event.respondWith(

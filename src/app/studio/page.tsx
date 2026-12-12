@@ -2,7 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   Check,
@@ -30,12 +30,11 @@ type StudioStep = 'crop' | 'questions' | 'answer-key' | 'json' | 'preview' | 'ex
 const VALID_STEPS: StudioStep[] = ['crop', 'questions', 'answer-key', 'json', 'preview', 'export'];
 
 function ProjectStudioInner() {
-  const params = useParams<{ projectId: string }>();
   const searchParams = useSearchParams();
   const router = useRouter();
   const { bumpDataVersion, toast } = useApp();
 
-  const projectId = params?.projectId;
+  const projectId = searchParams.get('id') ?? undefined;
   const initialStep = (searchParams.get('step') as StudioStep) || 'crop';
 
   const [project, setProject] = useState<StudioProject | null>(null);
@@ -102,7 +101,7 @@ function ProjectStudioInner() {
 
   const selectStep = (next: StudioStep) => {
     setStep(next);
-    router.replace(`/studio/${projectId}?step=${next}`, { scroll: false });
+    router.replace(`/studio?id=${projectId}&step=${next}`, { scroll: false });
   };
 
   const commitTitle = () => {
@@ -203,7 +202,7 @@ function ProjectStudioInner() {
 
           {project.questions.length > 0 && (
             <Link
-              href={`/cbt/${project.id}`}
+              href={`/cbt?id=${project.id}`}
               className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-[var(--primary)] px-3.5 text-[12px] font-bold text-[var(--on-primary)]"
             >
               <Play className="h-3 w-3 fill-current" />

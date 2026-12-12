@@ -109,7 +109,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
     <>
       <article className="m3-card p-3.5 transition-colors">
         <div className="flex items-start justify-between gap-2">
-          <Link href={`/studio/${project.id}`} className="min-w-0 flex-1">
+          <Link href={`/studio?id=${project.id}`} className="min-w-0 flex-1">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-[var(--on-surface)]">
               {project.name}
             </h3>
@@ -171,7 +171,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
 
         <div className="mt-3 flex items-center gap-2">
           <Link
-            href={`/studio/${project.id}`}
+            href={`/studio?id=${project.id}`}
             className="m3-btn m3-btn-outline h-10 min-h-0 flex-1 px-3 text-[12.5px]"
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -179,7 +179,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
           </Link>
           {qCount > 0 ? (
             <Link
-              href={`/cbt/${project.id}`}
+              href={`/cbt?id=${project.id}`}
               className="m3-btn m3-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
@@ -187,7 +187,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
             </Link>
           ) : (
             <Link
-              href={`/studio/${project.id}?step=crop`}
+              href={`/studio?id=${project.id}&step=crop`}
               className="m3-btn m3-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
             >
               Crop PDF
@@ -235,7 +235,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
               </div>
             )}
             <Link
-              href={`/studio/${project.id}`}
+              href={`/studio?id=${project.id}`}
               onClick={() => setMenuOpen(false)}
               className="flex h-12 items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold hover:bg-[var(--surface-container)]"
             >
@@ -243,7 +243,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
               Open in Cropping Studio
             </Link>
             <Link
-              href={`/studio/${project.id}?step=preview`}
+              href={`/studio?id=${project.id}&step=preview`}
               onClick={() => setMenuOpen(false)}
               className="flex h-12 items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold hover:bg-[var(--surface-container)]"
             >
@@ -260,7 +260,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
               Export pdf2cbt ZIP
             </button>
             <Link
-              href={`/studio/${project.id}?step=export`}
+              href={`/studio?id=${project.id}&step=export`}
               onClick={() => setMenuOpen(false)}
               className="flex h-12 items-center gap-3 rounded-2xl px-3.5 text-sm font-semibold hover:bg-[var(--surface-container)]"
             >

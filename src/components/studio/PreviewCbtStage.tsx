@@ -177,14 +177,14 @@ export function PreviewCbtStage({
         <div className="flex flex-col gap-2">
           {inProgress && (
             <Link
-              href={`/cbt/${project.id}?attemptId=${inProgress.id}`}
+              href={`/cbt?id=${project.id}&attemptId=${inProgress.id}`}
               className="m3-btn m3-btn-secondary w-full"
             >
               <RotateCcw className="h-4 w-4" />
               Resume Saved Attempt ({formatDuration(inProgress.remainingSeconds)} left)
             </Link>
           )}
-          <Link href={`/cbt/${project.id}`} className="m3-btn m3-btn-primary w-full text-[15px]">
+          <Link href={`/cbt?id=${project.id}`} className="m3-btn m3-btn-primary w-full text-[15px]">
             <Play className="h-4 w-4 fill-current" />
             {inProgress ? 'Start New Fresh Attempt' : 'Start CBT Attempt'}
           </Link>

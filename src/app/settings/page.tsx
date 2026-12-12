@@ -55,6 +55,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     refreshUsage();
+    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true') return;
     fetch('/api/ai/status')
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { serverConfigured?: boolean } | null) => {

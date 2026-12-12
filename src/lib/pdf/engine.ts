@@ -2,6 +2,7 @@
 
 import type { PDFDocumentProxy, PDFPageProxy, RenderTask } from 'pdfjs-dist';
 import type { PdfCropperCoords } from '../pdf2cbt/types';
+import { withBasePath } from '../basePath';
 
 let pdfjsLibPromise: Promise<typeof import('pdfjs-dist')> | null = null;
 
@@ -9,7 +10,7 @@ export async function getPdfJs(): Promise<typeof import('pdfjs-dist')> {
   if (!pdfjsLibPromise) {
     pdfjsLibPromise = import('pdfjs-dist').then((mod) => {
       // Dedicated local worker script copied into /public for 100% offline mobile support
-      mod.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
+      mod.GlobalWorkerOptions.workerSrc = withBasePath('/pdf.worker.min.mjs');
       return mod;
     });
   }

@@ -198,7 +198,7 @@ export default function AnalyticsHubPage() {
               return (
                 <Link
                   key={a.id}
-                  href={`/analysis/${a.id}`}
+                  href={`/analysis/view?id=${a.id}`}
                   className="m3-card flex items-center justify-between gap-3 p-3.5"
                 >
                   <div className="min-w-0">

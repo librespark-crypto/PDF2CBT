@@ -79,7 +79,7 @@ export default function HomeDashboardPage() {
         `Imported "${project.name}" (${project.questions.length} Qs)${warnings.length ? ` · ${warnings.length} warning(s)` : ''}`,
         warnings.length ? 'warning' : 'success',
       );
-      router.push(`/studio/${project.id}`);
+      router.push(`/studio?id=${project.id}`);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'ZIP import failed.', 'error');
       setImporting(null);
@@ -212,7 +212,7 @@ export default function HomeDashboardPage() {
                 </p>
               </div>
               <Link
-                href={`/cbt/${inProgressAttempt.projectId}?attemptId=${inProgressAttempt.id}`}
+                href={`/cbt?id=${inProgressAttempt.projectId}&attemptId=${inProgressAttempt.id}`}
                 className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[var(--secondary)] px-4 text-xs font-bold text-[var(--on-secondary)]"
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
@@ -300,7 +300,7 @@ export default function HomeDashboardPage() {
                 return (
                   <Link
                     key={att.id}
-                    href={`/analysis/${att.id}`}
+                    href={`/analysis/view?id=${att.id}`}
                     className="m3-card flex items-center justify-between gap-3 p-3.5 hover:bg-[var(--surface-container)]/45"
                   >
                     <div className="min-w-0">

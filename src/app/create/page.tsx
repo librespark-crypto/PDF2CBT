@@ -114,7 +114,7 @@ export default function CreateCbtPage() {
         `Imported ${project.name} (${project.questions.length} Qs)${warnings.length ? ` · ${warnings.length} warnings` : ''}`,
         warnings.length ? 'warning' : 'success',
       );
-      router.push(`/studio/${project.id}`);
+      router.push(`/studio?id=${project.id}`);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'ZIP import failed.', 'error');
       setBusyStage(null);
@@ -173,7 +173,7 @@ export default function CreateCbtPage() {
       await saveProject(project);
       bumpDataVersion();
       toast('Opened sample PDF — try Detect Qs or draw a crop box!', 'success');
-      router.push(`/studio/${project.id}?step=crop`);
+      router.push(`/studio?id=${project.id}&step=crop`);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'Could not open sample PDF.', 'error');
       setBusyStage(null);
@@ -187,7 +187,7 @@ export default function CreateCbtPage() {
       const proj = await createSampleJeeProject({ withSampleAttempt: false, nameSuffix: ' (Fresh)' });
       bumpDataVersion();
       toast('Created pre-cropped demo CBT', 'success');
-      router.push(`/studio/${proj.id}`);
+      router.push(`/studio?id=${proj.id}`);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'Failed to build demo.', 'error');
       setBusyStage(null);
@@ -257,7 +257,7 @@ export default function CreateCbtPage() {
       await saveProject(project);
       bumpDataVersion();
       toast(`Created "${project.name}"`, 'success');
-      router.push(`/studio/${project.id}${jsonConfig ? '?step=json' : '?step=crop'}`);
+      router.push(`/studio?id=${project.id}&step=${jsonConfig ? 'json' : 'crop'}`);
     } catch (err) {
       toast(err instanceof Error ? err.message : 'Failed to create project.', 'error');
       setBusyStage(null);

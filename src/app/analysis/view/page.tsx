@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -52,10 +52,10 @@ const STATUS_LABELS: Record<string, string> = {
   pendingKey: 'Key Pending',
 };
 
-export default function DetailedAnalysisPage() {
-  const params = useParams<{ attemptId: string }>();
+function DetailedAnalysisInner() {
+  const searchParams = useSearchParams();
   const { toast, bumpDataVersion } = useApp();
-  const attemptId = params?.attemptId;
+  const attemptId = searchParams.get('id') ?? undefined;
 
   const [attempt, setAttempt] = useState<TestAttempt | null>(null);
   const [project, setProject] = useState<StudioProject | null>(null);
@@ -177,7 +177,7 @@ export default function DetailedAnalysisPage() {
       rightSlot={
         project && (
           <Link
-            href={`/cbt/${project.id}`}
+            href={`/cbt?id=${project.id}`}
             className="inline-flex h-9 items-center gap-1 rounded-full bg-[var(--primary-container)] px-3 text-xs font-bold text-[var(--on-primary-container)]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
@@ -272,7 +272,7 @@ export default function DetailedAnalysisPage() {
             </div>
             <div className="flex gap-2">
               <Link
-                href={`/studio/${project.id}?step=answer-key`}
+                href={`/studio?id=${project.id}&step=answer-key`}
                 className="rounded-full bg-black/15 px-3 py-1.5 text-[11.5px] font-bold"
               >
                 Add Answer Keys
@@ -629,5 +629,19 @@ export default function DetailedAnalysisPage() {
         )}
       </div>
     </MobileShell>
+  );
+}
+
+export default function DetailedAnalysisPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center bg-[var(--background)]">
+          <Loader2 className="h-7 w-7 animate-spin text-[var(--primary)]" />
+        </div>
+      }
+    >
+      <DetailedAnalysisInner />
+    </Suspense>
   );
 }

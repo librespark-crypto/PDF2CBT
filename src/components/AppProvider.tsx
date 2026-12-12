@@ -90,8 +90,11 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
     // Register lightweight PWA service worker
     if ('serviceWorker' in navigator) {
+      const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+      const swUrl = base ? `${base}/sw.js` : '/sw.js';
+      const swScope = base ? `${base}/` : '/';
       navigator.serviceWorker
-        .register('/sw.js', { scope: '/' })
+        .register(swUrl, { scope: swScope })
         .then(() => setSwStatus('registered'))
         .catch(() => setSwStatus('error'));
     } else {

@@ -2,7 +2,7 @@
 
 import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ArrowLeft,
   Bookmark,
@@ -38,12 +38,11 @@ import { BottomSheet } from '@/components/ui/BottomSheet';
 import { useApp } from '@/components/AppProvider';
 
 function CbtEngineInner() {
-  const params = useParams<{ projectId: string }>();
   const searchParams = useSearchParams();
   const router = useRouter();
   const { settings, bumpDataVersion, toast } = useApp();
 
-  const projectId = params?.projectId;
+  const projectId = searchParams.get('id') ?? undefined;
   const resumeAttemptId = searchParams.get('attemptId');
 
   const [project, setProject] = useState<StudioProject | null>(null);
@@ -245,7 +244,7 @@ function CbtEngineInner() {
           evaluation: null,
         });
         bumpDataVersion();
-        router.replace(`/cbt/${proj.id}?attemptId=${newId}`, { scroll: false });
+        router.replace(`/cbt?id=${proj.id}&attemptId=${newId}`, { scroll: false });
       }
       setLoading(false);
     })();
@@ -306,7 +305,7 @@ function CbtEngineInner() {
         });
         bumpDataVersion();
         toast(isAuto ? 'Time up! Test auto-submitted.' : 'Test submitted! Viewing detailed analysis.', 'success');
-        router.replace(`/analysis/${s.attemptId}`);
+        router.replace(`/analysis/view?id=${s.attemptId}`);
       } catch (err) {
         setSubmitting(false);
         toast(err instanceof Error ? err.message : 'Failed to submit test.', 'error');
@@ -476,7 +475,7 @@ function CbtEngineInner() {
         <p className="text-sm text-[var(--on-surface-muted)]">
           This test has no cropped questions yet. Crop at least one question in Studio first.
         </p>
-        <Link href={project ? `/studio/${project.id}` : '/'} className="m3-btn m3-btn-primary mt-2">
+        <Link href={project ? `/studio?id=${project.id}` : '/'} className="m3-btn m3-btn-primary mt-2">
           {project ? 'Open Studio' : 'Go Home'}
         </Link>
       </div>
