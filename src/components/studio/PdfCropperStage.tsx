@@ -28,6 +28,7 @@ import {
   Sparkles,
   Trash2,
   Undo2,
+  Wand2,
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
@@ -54,6 +55,11 @@ import { deleteBlob, getBlob, putBlob, sha256Hex } from '@/lib/storage/db';
 import { readImageDimensions } from '@/lib/pdf2cbt/zip';
 import { useApp } from '@/components/AppProvider';
 import { BottomSheet } from '@/components/ui/BottomSheet';
+import { PatternCropperPanel } from '@/components/studio/PatternCropperPanel';
+import {
+  mergePatternQuestionsIntoProject,
+  type PatternCropResult,
+} from '@/lib/pattern-cropper/engine';
 
 type Rect = { x1: number; y1: number; x2: number; y2: number };
 type HandleKind = 'new' | 'move' | 'nw' | 'n' | 'ne' | 'e' | 'se' | 's' | 'sw' | 'w';
@@ -103,6 +109,7 @@ export function PdfCropperStage({
   const pdfDocRef = useRef<PDFDocumentProxy | null>(null);
 
   const [pdfReady, setPdfReady] = useState(false);
+  const [patternPdfDoc, setPatternPdfDoc] = useState<PDFDocumentProxy | null>(null);
   const [pdfLoadingPct, setPdfLoadingPct] = useState(0);
   const [pdfError, setPdfError] = useState<string | null>(null);
   const [numPages, setNumPages] = useState(project.sourcePdfPageCount || 0);
@@ -144,6 +151,9 @@ export function PdfCropperStage({
 
   // Save Crop confirmation bottom sheet
   const [saveSheetOpen, setSaveSheetOpen] = useState(false);
+
+  // Pattern Mode (Text Pattern Based Auto-crop) bottom sheet
+  const [patternOpen, setPatternOpen] = useState(false);
   const [previewBlob, setPreviewBlob] = useState<{ blob: Blob; url: string; width: number; height: number } | null>(null);
   const [croppingPreview, setCroppingPreview] = useState(false);
   const [savingCrop, setSavingCrop] = useState(false);
@@ -242,6 +252,7 @@ export function PdfCropperStage({
           return;
         }
         pdfDocRef.current = doc;
+        setPatternPdfDoc(doc);
         setNumPages(doc.numPages);
         setPageNum((p) => Math.max(1, Math.min(doc.numPages, p)));
         setPdfLoadingPct(100);
@@ -1103,7 +1114,7 @@ export function PdfCropperStage({
           </button>
         </div>
 
-        {/* Crop vs Pan Segmented Pill */}
+        {/* Crop / Pan / Pattern cropper mode selector */}
         <div className="flex items-center rounded-full bg-[var(--surface-container)] p-0.5">
           <button
             type="button"
@@ -1128,6 +1139,16 @@ export function PdfCropperStage({
           >
             <Hand className="h-3.5 w-3.5" />
             Pan
+          </button>
+          <button
+            type="button"
+            onClick={() => setPatternOpen(true)}
+            disabled={!pdfReady}
+            className="flex h-9 items-center gap-1 rounded-full px-2.5 text-[12px] font-semibold text-[var(--on-surface-variant)] disabled:opacity-40"
+            aria-label="Pattern cropper mode"
+          >
+            <Wand2 className="h-3.5 w-3.5" />
+            Pattern
           </button>
         </div>
 
@@ -2010,6 +2031,25 @@ export function PdfCropperStage({
           )}
         </div>
       </BottomSheet>
+
+      <PatternCropperPanel
+        open={patternOpen}
+        onClose={() => setPatternOpen(false)}
+        pdfDoc={patternPdfDoc}
+        rotation={rotation}
+        currentPage={pageNum}
+        projectId={project.id}
+        cropRenderScale={settings.cropRenderScale}
+        onApply={(result: PatternCropResult) => {
+          const merged = mergePatternQuestionsIntoProject(project, result.questions);
+          onProjectChange(merged);
+          toast(
+            `Pattern Mode cropped ${result.questions.length} questions — review and edit them now.`,
+            'success',
+          );
+          onGoToStep('questions');
+        }}
+      />
     </div>
   );
 }

@@ -5,6 +5,15 @@ import type {
   StudioProject,
   TestAttempt,
 } from '../pdf2cbt/types';
+import type { PatternModeConfig } from '../pattern-cropper/schema';
+
+export type SavedPatternConfig = {
+  id: string;
+  name: string;
+  config: PatternModeConfig;
+  createdAt: number;
+  updatedAt: number;
+};
 
 interface Pdf2CbtDBSchema extends DBSchema {
   projects: {
@@ -22,10 +31,15 @@ interface Pdf2CbtDBSchema extends DBSchema {
     value: TestAttempt;
     indexes: { 'by-projectId': string; 'by-updatedAt': number };
   };
+  patternConfigs: {
+    key: string;
+    value: SavedPatternConfig;
+    indexes: { 'by-updatedAt': number };
+  };
 }
 
 const DB_NAME = 'pdf2cbt-android-studio-v1';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 let dbPromise: Promise<IDBPDatabase<Pdf2CbtDBSchema>> | null = null;
 
@@ -49,6 +63,10 @@ export function getDb(): Promise<IDBPDatabase<Pdf2CbtDBSchema>> {
           const aStore = db.createObjectStore('attempts', { keyPath: 'id' });
           aStore.createIndex('by-projectId', 'projectId');
           aStore.createIndex('by-updatedAt', 'updatedAt');
+        }
+        if (!db.objectStoreNames.contains('patternConfigs')) {
+          const cStore = db.createObjectStore('patternConfigs', { keyPath: 'id' });
+          cStore.createIndex('by-updatedAt', 'updatedAt');
         }
       },
     });
@@ -203,6 +221,40 @@ export async function deleteProject(projectId: string): Promise<void> {
   }
 
   await tx.done;
+}
+
+// =========================================================================
+// Pattern Cropper Configs (saved in IndexedDB, fully offline)
+// =========================================================================
+
+export async function savePatternConfig(
+  config: Omit<SavedPatternConfig, 'createdAt' | 'updatedAt'> & { createdAt?: number },
+): Promise<SavedPatternConfig> {
+  const db = await getDb();
+  const now = Date.now();
+  const full: SavedPatternConfig = {
+    ...config,
+    createdAt: config.createdAt ?? now,
+    updatedAt: now,
+  };
+  await db.put('patternConfigs', full);
+  return full;
+}
+
+export async function getPatternConfig(id: string): Promise<SavedPatternConfig | undefined> {
+  const db = await getDb();
+  return db.get('patternConfigs', id);
+}
+
+export async function listPatternConfigs(): Promise<SavedPatternConfig[]> {
+  const db = await getDb();
+  const all = await db.getAllFromIndex('patternConfigs', 'by-updatedAt');
+  return all.reverse();
+}
+
+export async function deletePatternConfig(id: string): Promise<void> {
+  const db = await getDb();
+  await db.delete('patternConfigs', id);
 }
 
 // =========================================================================
