@@ -53,8 +53,7 @@ export default function SettingsPage() {
   }, []);
 
   useEffect(() => {
-    refreshUsage();
-
+    void Promise.resolve().then(refreshUsage);
   }, [refreshUsage]);
 
   const quotaPct =

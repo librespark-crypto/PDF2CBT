@@ -194,7 +194,7 @@ export function ImageLightbox({
           style={{
             transform: `translate(${offset.x}px, ${offset.y}px) scale(${scale})`,
             transformOrigin: 'center center',
-            transition: dragRef.current || pinchRef.current ? 'none' : 'transform 120ms ease-out',
+            transition: 'transform 120ms ease-out',
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}

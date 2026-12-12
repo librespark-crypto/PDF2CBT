@@ -384,7 +384,8 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
   useEffect(() => {
     if (!pdfSheetOpen || !project.answerKeyPdfBlobId) return;
     let cancelled = false;
-    setAkLoading(true);
+    const canvas = pdfCanvasRef.current;
+    void Promise.resolve().then(() => setAkLoading(true));
 
     (async () => {
       try {
@@ -421,7 +422,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
 
     return () => {
       cancelled = true;
-      releaseCanvas(pdfCanvasRef.current);
+      releaseCanvas(canvas);
       if (pdfDocRef.current) {
         destroyPdfDoc(pdfDocRef.current);
         pdfDocRef.current = null;

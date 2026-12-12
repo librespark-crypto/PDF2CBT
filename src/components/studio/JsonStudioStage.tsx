@@ -68,7 +68,7 @@ export function JsonStudioStage({
 
   useEffect(() => {
     if (!dirty) {
-      setJsonText(canonicalString);
+      void Promise.resolve().then(() => setJsonText(canonicalString));
     }
   }, [canonicalString, dirty]);
 

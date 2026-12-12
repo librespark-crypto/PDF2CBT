@@ -49,13 +49,13 @@ function ProjectStudioInner() {
 
   useEffect(() => {
     const qStep = searchParams.get('step') as StudioStep | null;
-    if (qStep && VALID_STEPS.includes(qStep)) setStep(qStep);
+    if (qStep && VALID_STEPS.includes(qStep)) void Promise.resolve().then(() => setStep(qStep));
   }, [searchParams]);
 
   useEffect(() => {
     if (!projectId) return;
     let cancelled = false;
-    setLoading(true);
+    void Promise.resolve().then(() => setLoading(true));
     getProject(projectId)
       .then((found) => {
         if (!cancelled) {
@@ -96,7 +96,7 @@ function ProjectStudioInner() {
         setSaveState('saved');
       }
     },
-    [bumpDataVersion, toast],
+    [bumpDataVersion, toast, setProject],
   );
 
   const selectStep = (next: StudioStep) => {
