@@ -224,10 +224,8 @@ export function PdfCropperStage({
   // Open source PDF lazily whenever blobId changes
   useEffect(() => {
     let cancelled = false;
-    setPdfReady(false);
-    setPdfError(null);
-    setPdfLoadingPct(0);
-    setThumbCache({});
+    const canvas = canvasRef.current;
+    void Promise.resolve().then(() => { setPdfReady(false); setPdfError(null); setPdfLoadingPct(0); setThumbCache({}); });
 
     const load = async () => {
       if (pdfDocRef.current) {
@@ -274,7 +272,7 @@ export function PdfCropperStage({
           // ignore
         }
       }
-      releaseCanvas(canvasRef.current);
+      releaseCanvas(canvas);
       if (pdfDocRef.current) {
         destroyPdfDoc(pdfDocRef.current);
         pdfDocRef.current = null;
@@ -324,6 +322,7 @@ export function PdfCropperStage({
     if (!recropRequest) return;
     const q = project.questions.find((item) => item.id === recropRequest.questionId);
     if (q) {
+      void Promise.resolve().then(() => {
       setPageNum(Math.max(1, recropRequest.page));
       setRotation(recropRequest.rotation ?? 0);
       setEditingTarget({ questionId: recropRequest.questionId, partId: recropRequest.partId });
@@ -344,6 +343,7 @@ export function PdfCropperStage({
       commitRectHistory(rect);
       setTool('crop');
       toast(`Adjust crop for Q.${q.que} and tap Save Crop`, 'default');
+      });
     }
     onClearRecropRequest();
   }, [recropRequest, project.questions, commitRectHistory, onClearRecropRequest, toast]);

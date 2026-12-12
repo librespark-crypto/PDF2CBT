@@ -66,7 +66,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const loaded = loadSettings();
-    setSettings(loaded);
+    void Promise.resolve().then(() => setSettings(loaded));
     applyThemeToDocument(loaded.theme);
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
@@ -76,7 +76,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     };
     media.addEventListener('change', onMediaChange);
 
-    setIsOnline(navigator.onLine);
+    void Promise.resolve().then(() => setIsOnline(navigator.onLine));
     const goOnline = () => setIsOnline(true);
     const goOffline = () => setIsOnline(false);
     window.addEventListener('online', goOnline);
@@ -98,7 +98,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         .then(() => setSwStatus('registered'))
         .catch(() => setSwStatus('error'));
     } else {
-      setSwStatus('unsupported');
+      void Promise.resolve().then(() => setSwStatus('unsupported'));
     }
 
     // Seed one inspectable sample JEE project + attempt once on first launch

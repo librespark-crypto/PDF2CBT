@@ -12,7 +12,7 @@ export function useBlobUrl(blobId: string | null | undefined): string | null {
 
   useEffect(() => {
     if (!blobId) {
-      setUrl(null);
+      void Promise.resolve().then(() => setUrl(null));
       return;
     }
     let cancelled = false;

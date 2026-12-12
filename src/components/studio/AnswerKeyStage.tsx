@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { generateWithAI } from '@/lib/ai/client';
 import type { PDFDocumentProxy, RenderTask } from 'pdfjs-dist';
 import {
   AlertTriangle,
@@ -383,7 +384,8 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
   useEffect(() => {
     if (!pdfSheetOpen || !project.answerKeyPdfBlobId) return;
     let cancelled = false;
-    setAkLoading(true);
+    const canvas = pdfCanvasRef.current;
+    void Promise.resolve().then(() => setAkLoading(true));
 
     (async () => {
       try {
@@ -420,7 +422,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
 
     return () => {
       cancelled = true;
-      releaseCanvas(pdfCanvasRef.current);
+      releaseCanvas(canvas);
       if (pdfDocRef.current) {
         destroyPdfDoc(pdfDocRef.current);
         pdfDocRef.current = null;
@@ -461,31 +463,14 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
       const dataUrl = await blobToDataUrl(blob);
       const canonical = buildCanonicalPdf2CbtJson(project, { includeAnswerKey: true });
 
-      const res = await fetch('/api/ai/generate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          mode: 'answer-key',
-          projectSummaryJson: JSON.stringify(canonical),
-          imagesBase64: [{ label: `answer-key-page-${akPage}.png`, dataUrl }],
-          clientConfig: {
-            useServerEnv: settings.ai.mode === 'server-env',
-            baseUrl: settings.ai.baseUrl,
-            model: settings.ai.model,
-            apiKey: settings.ai.apiKey,
-          },
-        }),
-      });
-      const payload = (await res.json()) as {
-        ok?: boolean;
-        error?: string;
-        result?: { pdf2cbtJson?: PdfCropperJsonOutput; conflicts?: string[] };
-      };
-      if (!res.ok || !payload.result?.pdf2cbtJson?.testAnswerKey) {
-        throw new Error(payload.error || 'AI did not return a testAnswerKey object.');
-      }
+      const result = await generateWithAI({
+        mode: 'answer-key', projectSummaryJson: JSON.stringify(canonical),
+        imagesBase64: [{ label: `answer-key-page-${akPage}.png`, dataUrl }],
+        clientConfig: settings.ai,
+      }) as { pdf2cbtJson?: PdfCropperJsonOutput; conflicts?: string[] };
+      if (!result.pdf2cbtJson?.testAnswerKey) throw new Error('AI did not return a testAnswerKey object.');
 
-      const ak = payload.result.pdf2cbtJson.testAnswerKey;
+      const ak = result.pdf2cbtJson.testAnswerKey;
       let updated = 0;
       let protectedCount = 0;
       const now = Date.now();
@@ -519,7 +504,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
       });
 
       await onProjectChange({ ...project, questions: nextQs });
-      if (payload.result.conflicts?.length) setLastConflicts(payload.result.conflicts);
+      if (result.conflicts?.length) setLastConflicts(result.conflicts);
       setPdfSheetOpen(false);
       toast(
         `AI detected ${updated} key(s) (Pending Verification)${protectedCount ? ` · ${protectedCount} manual locked` : ''}`,

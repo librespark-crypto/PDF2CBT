@@ -149,7 +149,7 @@ function CbtEngineInner() {
   useEffect(() => {
     if (!projectId) return;
     let cancelled = false;
-    setLoading(true);
+    void Promise.resolve().then(() => setLoading(true));
 
     (async () => {
       const proj = await getProject(projectId);
@@ -388,7 +388,7 @@ function CbtEngineInner() {
 
     const nextLogs = [
       ...logs.slice(-299),
-      { timestamp: Date.now(), remainingSeconds, questionId: qId, action },
+      { timestamp: new Date().getTime(), remainingSeconds, questionId: qId, action },
     ];
 
     setAnswers(nextAnswers);

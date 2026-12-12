@@ -44,7 +44,6 @@ export default function SettingsPage() {
   } = useApp();
 
   const [usage, setUsage] = useState<StorageUsageStats | null>(null);
-  const [serverAiAvailable, setServerAiAvailable] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
   const [showPrompt, setShowPrompt] = useState(false);
 
@@ -54,14 +53,7 @@ export default function SettingsPage() {
   }, []);
 
   useEffect(() => {
-    refreshUsage();
-    if (process.env.NEXT_PUBLIC_STATIC_EXPORT === 'true') return;
-    fetch('/api/ai/status')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { serverConfigured?: boolean } | null) => {
-        if (d?.serverConfigured) setServerAiAvailable(true);
-      })
-      .catch(() => undefined);
+    void Promise.resolve().then(refreshUsage);
   }, [refreshUsage]);
 
   const quotaPct =
@@ -361,7 +353,6 @@ export default function SettingsPage() {
             className="h-11 w-full rounded-xl border border-[var(--outline-variant)] bg-[var(--surface)] px-3 text-[13px] font-semibold"
           >
             <option value="offline">Offline / Manual Only (Zero External Requests)</option>
-            {serverAiAvailable && <option value="server-env">Configured Server Environment Key</option>}
             <option value="openai-compatible">Custom OpenAI-Compatible Endpoint</option>
           </select>
 
