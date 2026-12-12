@@ -1,0 +1,26 @@
+{
+  "name": "pdf2cbt Studio — Offline JEE CBT Platform",
+  "short_name": "pdf2cbt",
+  "description": "Android-first offline PDF-to-CBT converter, interactive question cropper, and JEE mock test engine compatible with TheMoonVyy/pdf2cbt.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F9FA",
+  "theme_color": "#3F51B5",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
