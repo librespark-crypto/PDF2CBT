@@ -168,10 +168,10 @@ export default function MyTestsPage() {
           </div>
         ) : tab === 'projects' ? (
           filteredProjects.length === 0 ? (
-            <div className="m3-card flex flex-col items-center p-8 text-center">
+            <div className="ui-card flex flex-col items-center p-8 text-center">
               <FolderOpen className="mb-2 h-8 w-8 text-[var(--on-surface-muted)]" />
               <p className="text-sm font-bold">No matching papers</p>
-              <Link href="/create" className="m3-btn m3-btn-tonal mt-3 h-10 min-h-0 text-xs">
+              <Link href="/create" className="ui-btn ui-btn-tonal mt-3 h-10 min-h-0 text-xs">
                 Create New CBT
               </Link>
             </div>
@@ -184,7 +184,7 @@ export default function MyTestsPage() {
           )
         ) : tab === 'in-progress' ? (
           inProgress.length === 0 ? (
-            <div className="m3-card p-8 text-center text-sm text-[var(--on-surface-muted)]">
+            <div className="ui-card p-8 text-center text-sm text-[var(--on-surface-muted)]">
               No unfinished test sessions. Start any saved paper and pause/exit anytime to resume here.
             </div>
           ) : (
@@ -194,7 +194,7 @@ export default function MyTestsPage() {
                   (s) => s === 'answered' || s === 'markedAnswered',
                 ).length;
                 return (
-                  <article key={att.id} className="m3-card p-3.5">
+                  <article key={att.id} className="ui-card p-3.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <span className="inline-flex items-center gap-1 rounded-full bg-[var(--secondary-container)] px-2 py-0.5 text-[10px] font-bold text-[var(--on-secondary-container)]">
@@ -217,7 +217,7 @@ export default function MyTestsPage() {
                     </div>
                     <Link
                       href={`/cbt?id=${att.projectId}&attemptId=${att.id}`}
-                      className="m3-btn m3-btn-primary mt-3 h-10 min-h-0 w-full text-xs"
+                      className="ui-btn ui-btn-primary mt-3 h-10 min-h-0 w-full text-xs"
                     >
                       <Play className="h-3.5 w-3.5 fill-current" />
                       Resume Test
@@ -228,7 +228,7 @@ export default function MyTestsPage() {
             </div>
           )
         ) : completed.length === 0 ? (
-          <div className="m3-card p-8 text-center text-sm text-[var(--on-surface-muted)]">
+          <div className="ui-card p-8 text-center text-sm text-[var(--on-surface-muted)]">
             No completed tests yet. Submitted attempts and detailed results stay stored offline here.
           </div>
         ) : (
@@ -236,7 +236,7 @@ export default function MyTestsPage() {
             {completed.map((att) => {
               const ev = att.evaluation!;
               return (
-                <article key={att.id} className="m3-card flex items-center justify-between gap-2 p-3.5">
+                <article key={att.id} className="ui-card flex items-center justify-between gap-2 p-3.5">
                   <Link href={`/analysis/view?id=${att.id}`} className="min-w-0 flex-1">
                     <h3 className="truncate text-[14.5px] font-bold">{att.projectName}</h3>
                     <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--on-surface-muted)] tabular-nums">

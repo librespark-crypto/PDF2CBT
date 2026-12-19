@@ -334,7 +334,7 @@ export function JsonStudioStage({
   return (
     <div className="space-y-3">
       {/* Status Strip */}
-      <div className="m3-card flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
+      <div className="ui-card flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5">
         <div className="flex items-center gap-2">
           {errorCount === 0 ? (
             <CheckCircle2 className="h-5 w-5 text-[var(--success)]" />
@@ -419,7 +419,7 @@ export function JsonStudioStage({
       />
 
       {dirty && (
-        <div className="m3-card-tonal flex flex-col gap-2.5 p-3">
+        <div className="ui-card-tonal flex flex-col gap-2.5 p-3">
           <label className="flex items-center gap-2 text-[11.5px] font-medium text-[var(--on-surface-variant)]">
             <input
               type="checkbox"
@@ -433,7 +433,7 @@ export function JsonStudioStage({
             <button
               type="button"
               onClick={handleSyncFromProject}
-              className="m3-btn m3-btn-outline h-10 min-h-0 flex-1 text-xs"
+              className="ui-btn ui-btn-outline h-10 min-h-0 flex-1 text-xs"
             >
               Discard
             </button>
@@ -441,7 +441,7 @@ export function JsonStudioStage({
               type="button"
               disabled={!parsedState.ok || !parsedState.report?.valid}
               onClick={handleApplyToProject}
-              className="m3-btn m3-btn-primary h-10 min-h-0 flex-[1.5] text-xs"
+              className="ui-btn ui-btn-primary h-10 min-h-0 flex-[1.5] text-xs"
             >
               <Check className="h-4 w-4" />
               Apply JSON to Project
@@ -451,7 +451,7 @@ export function JsonStudioStage({
       )}
 
       {/* Diagnostics Tabs: Validation | Manual Review | Asset Map */}
-      <div className="m3-card overflow-hidden">
+      <div className="ui-card overflow-hidden">
         <div className="grid grid-cols-3 border-b border-[var(--outline-variant)] bg-[var(--surface-container)] p-1 text-[11.5px] font-bold">
           {(
             [
@@ -587,7 +587,7 @@ export function JsonStudioStage({
         }
         footer={
           <div className="flex items-center gap-2">
-            <button type="button" onClick={handleCopyPrompt} className="m3-btn m3-btn-outline flex-1 text-xs">
+            <button type="button" onClick={handleCopyPrompt} className="ui-btn ui-btn-outline flex-1 text-xs">
               <ClipboardCopy className="h-3.5 w-3.5" />
               Copy Prompt
             </button>
@@ -595,7 +595,7 @@ export function JsonStudioStage({
               type="button"
               onClick={handleRunAiGenerate}
               disabled={aiRunning}
-              className="m3-btn m3-btn-primary flex-[1.4] text-xs"
+              className="ui-btn ui-btn-primary flex-[1.4] text-xs"
             >
               {aiRunning ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
               {settings.ai.mode === 'offline' ? 'Assemble Offline' : 'Run AI Assist'}
@@ -695,7 +695,7 @@ export function JsonStudioStage({
               <button
                 type="button"
                 onClick={() => applyAiOutputPayload(aiPasteResponse)}
-                className="m3-btn m3-btn-tonal h-9 min-h-0 w-full text-xs"
+                className="ui-btn ui-btn-tonal h-9 min-h-0 w-full text-xs"
               >
                 Load &amp; Validate Pasted AI JSON
               </button>

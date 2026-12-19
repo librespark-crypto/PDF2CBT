@@ -535,7 +535,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
   return (
     <div className="space-y-3">
       {/* Summary & Action Buttons */}
-      <div className="m3-card space-y-3 p-3.5">
+      <div className="ui-card space-y-3 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-[15px] font-bold">Answer Key Verification</h2>
@@ -556,7 +556,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <label className="m3-btn m3-btn-tonal h-10 min-h-0 px-3 text-[12px]">
+          <label className="ui-btn ui-btn-tonal h-10 min-h-0 px-3 text-[12px]">
             <FileUp className="h-3.5 w-3.5" />
             {project.answerKeyPdfBlobId ? 'Replace Key PDF' : 'Upload Key PDF'}
             <input
@@ -573,7 +573,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
           <button
             type="button"
             onClick={() => setBulkOpen(true)}
-            className="m3-btn m3-btn-outline h-10 min-h-0 px-3 text-[12px]"
+            className="ui-btn ui-btn-outline h-10 min-h-0 px-3 text-[12px]"
           >
             <ClipboardList className="h-3.5 w-3.5" />
             Bulk Paste Import
@@ -656,11 +656,11 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
 
       {/* Verification Table: Question Number | Detected Answer | Verified Status */}
       {ordered.length === 0 ? (
-        <div className="m3-card p-6 text-center text-sm text-[var(--on-surface-muted)]">
+        <div className="ui-card p-6 text-center text-sm text-[var(--on-surface-muted)]">
           Crop questions first to assign and verify answer keys.
         </div>
       ) : (
-        <div className="m3-card overflow-hidden">
+        <div className="ui-card overflow-hidden">
           <div className="grid grid-cols-[76px_1fr_104px] items-center border-b border-[var(--outline-variant)] bg-[var(--surface-container)] px-3.5 py-2 text-[10.5px] font-bold uppercase tracking-wider text-[var(--on-surface-muted)]">
             <span>Q. No</span>
             <span>Answer / Detected</span>
@@ -779,14 +779,14 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
             <button
               type="button"
               onClick={() => saveManualAnswer(false)}
-              className="m3-btn m3-btn-outline flex-1"
+              className="ui-btn ui-btn-outline flex-1"
             >
               Save
             </button>
             <button
               type="button"
               onClick={() => saveManualAnswer(true)}
-              className="m3-btn m3-btn-primary flex-[1.5]"
+              className="ui-btn ui-btn-primary flex-[1.5]"
             >
               <Check className="h-4 w-4" />
               Save &amp; Next Q
@@ -988,7 +988,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
             type="button"
             disabled={parsedBulkPreview.length === 0}
             onClick={() => applyParsedRows(parsedBulkPreview, 'bulk-import', bulkOverwriteManual)}
-            className="m3-btn m3-btn-primary w-full"
+            className="ui-btn ui-btn-primary w-full"
           >
             Import {parsedBulkPreview.filter((r) => r.matchedQuestionId).length} Matched Key(s)
           </button>
@@ -1044,7 +1044,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
             <button
               type="button"
               onClick={() => handleExtractFromKeyPdf(Boolean(akRect))}
-              className="m3-btn m3-btn-primary h-10 min-h-0 flex-1 text-xs"
+              className="ui-btn ui-btn-primary h-10 min-h-0 flex-1 text-xs"
             >
               <ScanText className="h-4 w-4" />
               {akRect ? 'Extract Cropped Text' : 'Extract Page Text'}
@@ -1053,7 +1053,7 @@ export function AnswerKeyStage({ project, onProjectChange }: AnswerKeyStageProps
               type="button"
               onClick={handleAiDetectKeyRegion}
               disabled={aiDetecting}
-              className="m3-btn m3-btn-secondary h-10 min-h-0 text-xs"
+              className="ui-btn ui-btn-secondary h-10 min-h-0 text-xs"
             >
               {aiDetecting ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
               AI Read

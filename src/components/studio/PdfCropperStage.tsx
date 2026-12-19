@@ -1010,7 +1010,7 @@ export function PdfCropperStage({
   if (!project.sourcePdfBlobId) {
     return (
       <div className="space-y-4">
-        <div className="m3-card flex flex-col items-center p-6 text-center">
+        <div className="ui-card flex flex-col items-center p-6 text-center">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary-container)] text-[var(--on-primary-container)]">
             <FileUp className="h-7 w-7" />
           </div>
@@ -1021,7 +1021,7 @@ export function PdfCropperStage({
               : 'Select a JEE question paper PDF stored on your phone. Pages render lazily one at a time to protect device RAM.'}
           </p>
           <div className="mt-5 flex w-full flex-col gap-2.5">
-            <label className="m3-btn m3-btn-primary w-full">
+            <label className="ui-btn ui-btn-primary w-full">
               <FileUp className="h-4 w-4" />
               Select Question Paper PDF
               <input
@@ -1035,11 +1035,11 @@ export function PdfCropperStage({
                 }}
               />
             </label>
-            <button type="button" onClick={handleLoadSamplePdf} className="m3-btn m3-btn-tonal w-full">
+            <button type="button" onClick={handleLoadSamplePdf} className="ui-btn ui-btn-tonal w-full">
               <Sparkles className="h-4 w-4" />
               Load Sample 3-Page JEE PDF
             </button>
-            <label className="m3-btn m3-btn-outline w-full">
+            <label className="ui-btn ui-btn-outline w-full">
               <ImagePlus className="h-4 w-4" />
               Add Question Image Directly
               <input
@@ -1059,7 +1059,7 @@ export function PdfCropperStage({
           <button
             type="button"
             onClick={() => onGoToStep('questions')}
-            className="m3-btn m3-btn-secondary w-full"
+            className="ui-btn ui-btn-secondary w-full"
           >
             Manage {project.questions.length} Existing Questions
           </button>
@@ -1071,7 +1071,7 @@ export function PdfCropperStage({
   return (
     <div className="flex flex-col gap-2.5">
       {/* Row 1: Primary PDF Viewer & Tool Controls */}
-      <div className="m3-card flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2">
+      <div className="ui-card flex flex-wrap items-center justify-between gap-1.5 px-2.5 py-2">
         {/* Page Nav */}
         <div className="flex items-center gap-1">
           <button
@@ -1364,7 +1364,7 @@ export function PdfCropperStage({
         {pdfError ? (
           <div className="flex h-[320px] flex-col items-center justify-center p-4 text-center">
             <p className="text-sm font-semibold text-[var(--error)]">{pdfError}</p>
-            <button type="button" onClick={handleLoadSamplePdf} className="m3-btn m3-btn-tonal mt-3">
+            <button type="button" onClick={handleLoadSamplePdf} className="ui-btn ui-btn-tonal mt-3">
               Load Sample JEE PDF
             </button>
           </div>
@@ -1553,7 +1553,7 @@ export function PdfCropperStage({
 
       {/* Contextual Action Bar for Active Crop OR Helpful Drag Hint */}
       {activeRect ? (
-        <div className="m3-card space-y-2.5 p-3">
+        <div className="ui-card space-y-2.5 p-3">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -1583,7 +1583,7 @@ export function PdfCropperStage({
               <button
                 type="button"
                 onClick={() => openSaveCropSheet()}
-                className="m3-btn m3-btn-primary h-10 min-h-0 px-4 text-[13px]"
+                className="ui-btn ui-btn-primary h-10 min-h-0 px-4 text-[13px]"
               >
                 <Check className="h-4 w-4" />
                 {editingTarget ? 'Update Crop' : 'Preview & Save'}
@@ -1719,7 +1719,7 @@ export function PdfCropperStage({
             className="h-11 flex-1 rounded-2xl border border-[var(--outline-variant)] bg-[var(--surface)] px-3.5 font-mono text-sm font-semibold outline-none focus:border-[var(--primary)]"
             placeholder={`1 – ${numPages}`}
           />
-          <button type="submit" className="m3-btn m3-btn-primary h-11 min-h-0">
+          <button type="submit" className="ui-btn ui-btn-primary h-11 min-h-0">
             Go
           </button>
         </form>
@@ -1789,7 +1789,7 @@ export function PdfCropperStage({
             <button
               type="button"
               onClick={() => setSaveSheetOpen(false)}
-              className="m3-btn m3-btn-outline flex-1"
+              className="ui-btn ui-btn-outline flex-1"
             >
               <Maximize2 className="h-4 w-4" />
               Re-crop
@@ -1798,7 +1798,7 @@ export function PdfCropperStage({
               type="button"
               onClick={handleConfirmSaveCrop}
               disabled={!previewBlob || savingCrop}
-              className="m3-btn m3-btn-primary flex-[1.6]"
+              className="ui-btn ui-btn-primary flex-[1.6]"
             >
               {savingCrop ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               {editingTarget ? 'Save Changes' : 'Save Crop'}

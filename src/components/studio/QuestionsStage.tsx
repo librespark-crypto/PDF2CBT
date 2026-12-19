@@ -205,7 +205,7 @@ export function QuestionsStage({
 
   if (ordered.length === 0) {
     return (
-      <div className="m3-card flex flex-col items-center p-8 text-center">
+      <div className="ui-card flex flex-col items-center p-8 text-center">
         <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--surface-container)] text-[var(--on-surface-muted)]">
           <Crop className="h-7 w-7" />
         </div>
@@ -213,7 +213,7 @@ export function QuestionsStage({
         <p className="mt-1 text-[13px] text-[var(--on-surface-muted)]">
           Draw boxes on your PDF pages or use Detect Qs to build your test paper.
         </p>
-        <button type="button" onClick={onGoToCrop} className="m3-btn m3-btn-primary mt-4">
+        <button type="button" onClick={onGoToCrop} className="ui-btn ui-btn-primary mt-4">
           Open PDF Cropper
         </button>
       </div>
@@ -291,7 +291,7 @@ export function QuestionsStage({
           const isExpanded = expandedId === q.id;
           const ansLabel = formatAnswerLabel(q.answerKey.correctAnswer, q.type, q.counterPrimary, q.counterSecondary);
           return (
-            <article key={q.id} className="m3-card overflow-hidden">
+            <article key={q.id} className="ui-card overflow-hidden">
               {/* Header row */}
               <div className="flex items-center justify-between gap-2 border-b border-[var(--outline-variant)] px-3.5 py-2.5">
                 <div className="min-w-0">
@@ -648,7 +648,7 @@ export function QuestionsStage({
         title="Bulk Marking Scheme"
         subtitle="Apply marks across an entire section or all questions"
         footer={
-          <button type="button" onClick={applyBulkMarks} className="m3-btn m3-btn-primary w-full">
+          <button type="button" onClick={applyBulkMarks} className="ui-btn ui-btn-primary w-full">
             Apply Marks
           </button>
         }

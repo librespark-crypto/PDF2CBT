@@ -108,7 +108,7 @@ export default function SettingsPage() {
     <MobileShell title="Settings" subtitle="Offline storage, performance & preferences">
       <div className="space-y-4">
         {/* Offline & PWA Status */}
-        <section className="m3-card space-y-3 p-4">
+        <section className="ui-card space-y-3 p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5">
               <div
@@ -143,7 +143,7 @@ export default function SettingsPage() {
                 const ok = await promptInstallPwa();
                 if (ok) toast('pdf2cbt Studio installed!', 'success');
               }}
-              className="m3-btn m3-btn-tonal h-10 min-h-0 w-full text-xs"
+              className="ui-btn ui-btn-tonal h-10 min-h-0 w-full text-xs"
             >
               <Smartphone className="h-4 w-4" />
               Install Android App (PWA)
@@ -156,7 +156,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Storage Usage Breakdown */}
-        <section className="m3-card space-y-3 p-4">
+        <section className="ui-card space-y-3 p-4">
           <div className="flex items-center justify-between">
             <h2 className="inline-flex items-center gap-2 text-[14.5px] font-bold">
               <HardDrive className="h-4 w-4 text-[var(--primary)]" />
@@ -203,10 +203,10 @@ export default function SettingsPage() {
           )}
 
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={handleCleanOrphans} className="m3-btn m3-btn-outline h-9 min-h-0 flex-1 text-xs">
+            <button type="button" onClick={handleCleanOrphans} className="ui-btn ui-btn-outline h-9 min-h-0 flex-1 text-xs">
               Clean Orphans
             </button>
-            <button type="button" onClick={handleInstallSample} className="m3-btn m3-btn-tonal h-9 min-h-0 flex-1 text-xs">
+            <button type="button" onClick={handleInstallSample} className="ui-btn ui-btn-tonal h-9 min-h-0 flex-1 text-xs">
               <Sparkles className="h-3.5 w-3.5" />
               Add Sample
             </button>
@@ -215,7 +215,7 @@ export default function SettingsPage() {
           <button
             type="button"
             onClick={() => setConfirmClearOpen(true)}
-            className="m3-btn m3-btn-danger h-10 min-h-0 w-full text-xs"
+            className="ui-btn ui-btn-danger h-10 min-h-0 w-full text-xs"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Clear All Local Data
@@ -223,7 +223,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Appearance */}
-        <section className="m3-card space-y-3 p-4">
+        <section className="ui-card space-y-3 p-4">
           <h2 className="text-[14.5px] font-bold">Appearance</h2>
           <div className="grid grid-cols-3 gap-1.5">
             {(
@@ -269,7 +269,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Low-RAM Performance & Export Defaults */}
-        <section className="m3-card space-y-3.5 p-4">
+        <section className="ui-card space-y-3.5 p-4">
           <div>
             <h2 className="text-[14.5px] font-bold">Performance &amp; Image Quality</h2>
             <p className="text-[11.5px] text-[var(--on-surface-muted)]">
@@ -337,7 +337,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Optional AI Provider */}
-        <section className="m3-card space-y-3 p-4">
+        <section className="ui-card space-y-3 p-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-[14.5px] font-bold">AI Assistant (Optional)</h2>
@@ -431,7 +431,7 @@ export default function SettingsPage() {
         </section>
 
         {/* Reference Compatibility Info */}
-        <section className="m3-card space-y-2.5 p-4">
+        <section className="ui-card space-y-2.5 p-4">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-[var(--success)]" />
             <div>
@@ -463,7 +463,7 @@ export default function SettingsPage() {
               );
               toast('Downloaded schema reference JSON', 'success');
             }}
-            className="m3-btn m3-btn-outline h-9 min-h-0 w-full text-xs"
+            className="ui-btn ui-btn-outline h-9 min-h-0 w-full text-xs"
           >
             <Download className="h-3.5 w-3.5" />
             Download Schema Reference JSON
@@ -486,14 +486,14 @@ export default function SettingsPage() {
             <button
               type="button"
               onClick={() => setConfirmClearOpen(false)}
-              className="m3-btn m3-btn-outline flex-1"
+              className="ui-btn ui-btn-outline flex-1"
             >
               Cancel
             </button>
             <button
               type="button"
               onClick={handleClearAll}
-              className="m3-btn m3-btn-danger flex-1"
+              className="ui-btn ui-btn-danger flex-1"
             >
               Yes, Erase All
             </button>

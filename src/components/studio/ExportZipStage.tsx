@@ -131,7 +131,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
   return (
     <div className="space-y-3.5">
       {/* Export Format Picker */}
-      <div className="m3-card space-y-3 p-4">
+      <div className="ui-card space-y-3 p-4">
         <div className="flex items-center gap-2">
           <FileArchive className="h-5 w-5 text-[var(--primary)]" />
           <div>
@@ -252,7 +252,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
       </div>
 
       {/* Integrity & Compatibility Validation Checklist */}
-      <div className="m3-card p-4">
+      <div className="ui-card p-4">
         <div className="mb-2.5 flex items-center justify-between">
           <h3 className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--on-surface-muted)]">
             <ShieldCheck className="h-4 w-4 text-[var(--primary)]" />
@@ -287,7 +287,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
       </div>
 
       {/* Collapsible File Manifest */}
-      <div className="m3-card overflow-hidden">
+      <div className="ui-card overflow-hidden">
         <button
           type="button"
           onClick={() => setShowManifest((v) => !v)}
@@ -323,7 +323,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
 
       {/* Progress Bar */}
       {exporting && (
-        <div className="m3-card-tonal space-y-1.5 p-3.5">
+        <div className="ui-card-tonal space-y-1.5 p-3.5">
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="truncate">{progress.stage}</span>
             <span className="font-mono tabular-nums">{progress.pct}%</span>
@@ -343,7 +343,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
           type="button"
           disabled={!report?.valid || exporting}
           onClick={handleDownloadZip}
-          className="m3-btn m3-btn-primary w-full text-[15px]"
+          className="ui-btn ui-btn-primary w-full text-[15px]"
         >
           {exporting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
           Validate &amp; Download ZIP
@@ -352,7 +352,7 @@ export function ExportZipStage({ project }: ExportZipStageProps) {
           type="button"
           disabled={!jsonSnapshot}
           onClick={handleDownloadJsonOnly}
-          className="m3-btn m3-btn-outline w-full text-[13px]"
+          className="ui-btn ui-btn-outline w-full text-[13px]"
         >
           <FileJson className="h-4 w-4" />
           Download data.json Only

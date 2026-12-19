@@ -79,12 +79,12 @@ export function PreviewCbtStage({
 
   if (ordered.length === 0) {
     return (
-      <div className="m3-card p-6 text-center">
+      <div className="ui-card p-6 text-center">
         <p className="text-[15px] font-bold">Add at least one question to preview the CBT</p>
         <p className="mt-1 text-xs text-[var(--on-surface-muted)]">
           Tests launch directly from local IndexedDB storage — no ZIP export required.
         </p>
-        <button type="button" onClick={() => onGoToStep('crop')} className="m3-btn m3-btn-primary mt-4">
+        <button type="button" onClick={() => onGoToStep('crop')} className="ui-btn ui-btn-primary mt-4">
           Go to PDF Cropper
         </button>
       </div>
@@ -94,7 +94,7 @@ export function PreviewCbtStage({
   return (
     <div className="space-y-3.5">
       {/* Hero Launch Card */}
-      <div className="m3-card space-y-4 p-4">
+      <div className="ui-card space-y-4 p-4">
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className="inline-flex items-center gap-1 rounded-full bg-[var(--secondary-container)] px-2.5 py-0.5 text-[11px] font-bold text-[var(--on-secondary-container)]">
@@ -178,13 +178,13 @@ export function PreviewCbtStage({
           {inProgress && (
             <Link
               href={`/cbt?id=${project.id}&attemptId=${inProgress.id}`}
-              className="m3-btn m3-btn-secondary w-full"
+              className="ui-btn ui-btn-secondary w-full"
             >
               <RotateCcw className="h-4 w-4" />
               Resume Saved Attempt ({formatDuration(inProgress.remainingSeconds)} left)
             </Link>
           )}
-          <Link href={`/cbt?id=${project.id}`} className="m3-btn m3-btn-primary w-full text-[15px]">
+          <Link href={`/cbt?id=${project.id}`} className="ui-btn ui-btn-primary w-full text-[15px]">
             <Play className="h-4 w-4 fill-current" />
             {inProgress ? 'Start New Fresh Attempt' : 'Start CBT Attempt'}
           </Link>
@@ -192,7 +192,7 @@ export function PreviewCbtStage({
       </div>
 
       {/* Section Breakdown Table */}
-      <div className="m3-card overflow-hidden">
+      <div className="ui-card overflow-hidden">
         <div className="border-b border-[var(--outline-variant)] bg-[var(--surface-container)] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--on-surface-muted)]">
           Paper Structure ({summary.sections.length} Section{summary.sections.length !== 1 ? 's' : ''})
         </div>
@@ -215,7 +215,7 @@ export function PreviewCbtStage({
       </div>
 
       {/* Palette Status Legend */}
-      <div className="m3-card p-4">
+      <div className="ui-card p-4">
         <h3 className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[var(--on-surface-muted)]">
           Question Palette Symbols
         </h3>

@@ -151,9 +151,9 @@ function DetailedAnalysisInner() {
   if (!attempt || !ev) {
     return (
       <MobileShell title="Result Not Found">
-        <div className="m3-card p-6 text-center">
+        <div className="ui-card p-6 text-center">
           <p className="text-sm font-bold">This test result could not be loaded.</p>
-          <Link href="/analysis" className="m3-btn m3-btn-primary mt-4">
+          <Link href="/analysis" className="ui-btn ui-btn-primary mt-4">
             Back to Analytics
           </Link>
         </div>
@@ -318,7 +318,7 @@ function DetailedAnalysisInner() {
         {tab === 'overview' && (
           <div className="space-y-3.5">
             {/* Attempt Breakdown Donut */}
-            <section className="m3-card p-4">
+            <section className="ui-card p-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-[14px] font-bold">Outcome Distribution</h2>
                 <span className="font-mono text-[11.5px] font-semibold text-[var(--on-surface-muted)]">
@@ -360,7 +360,7 @@ function DetailedAnalysisInner() {
             </section>
 
             {/* Time Spent Distribution Bar Chart */}
-            <section className="m3-card p-4">
+            <section className="ui-card p-4">
               <h2 className="text-[14px] font-bold">Time per Question (seconds)</h2>
               <p className="mb-3 text-[11.5px] text-[var(--on-surface-muted)]">
                 Avg {ev.totalQuestions ? Math.round(ev.totalTimeSpent / ev.totalQuestions) : 0}s/question · colored by outcome
@@ -392,7 +392,7 @@ function DetailedAnalysisInner() {
 
             {/* Conditional Difficulty Analysis (ONLY shown if user/paper has real metadata) */}
             {ev.byDifficulty.length > 0 && (
-              <section className="m3-card space-y-2.5 p-4">
+              <section className="ui-card space-y-2.5 p-4">
                 <h2 className="text-[14px] font-bold">Difficulty-wise Performance</h2>
                 {ev.byDifficulty.map((row) => (
                   <div key={row.label} className="space-y-1">
@@ -412,7 +412,7 @@ function DetailedAnalysisInner() {
 
             {/* Conditional Weak Topics (ONLY shown if topic metadata was supplied — never fabricated) */}
             {ev.byTopic.length > 0 ? (
-              <section className="m3-card space-y-2.5 p-4">
+              <section className="ui-card space-y-2.5 p-4">
                 <h2 className="text-[14px] font-bold">Topic Accuracy &amp; Weak Areas</h2>
                 {ev.weakTopics.length > 0 && (
                   <div className="rounded-2xl bg-[var(--error-container)]/60 p-3 text-[12px] text-[var(--on-error-container)]">
@@ -436,7 +436,7 @@ function DetailedAnalysisInner() {
               </section>
             ) : (
               ev.byDifficulty.length === 0 && (
-                <div className="m3-card-tonal flex items-start gap-2.5 p-3.5 text-[12px] text-[var(--on-surface-muted)]">
+                <div className="ui-card-tonal flex items-start gap-2.5 p-3.5 text-[12px] text-[var(--on-surface-muted)]">
                   <Info className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
                     Difficulty and weak-topic breakdowns appear automatically only when those optional tags are entered per question in Studio → Questions. No insights are fabricated.
@@ -453,7 +453,7 @@ function DetailedAnalysisInner() {
             <section className="space-y-2.5">
               <h2 className="px-0.5 text-[14px] font-bold">Subject-wise Breakdown</h2>
               {ev.bySubject.map((s) => (
-                <div key={s.label} className="m3-card space-y-2 p-3.5">
+                <div key={s.label} className="ui-card space-y-2 p-3.5">
                   <div className="flex items-center justify-between">
                     <h3 className="text-[15px] font-bold">{s.label}</h3>
                     <span className="rounded-full bg-[var(--primary-container)] px-2.5 py-0.5 font-mono text-xs font-extrabold text-[var(--on-primary-container)] tabular-nums">
@@ -484,7 +484,7 @@ function DetailedAnalysisInner() {
 
             <section className="space-y-2">
               <h2 className="px-0.5 text-[14px] font-bold">Section-wise Breakdown</h2>
-              <div className="m3-card divide-y divide-[var(--outline-variant)] overflow-hidden">
+              <div className="ui-card divide-y divide-[var(--outline-variant)] overflow-hidden">
                 {ev.bySection.map((sec) => (
                   <div key={`${sec.subject}-${sec.label}`} className="flex items-center justify-between gap-2 px-4 py-3">
                     <div className="min-w-0">
@@ -541,7 +541,7 @@ function DetailedAnalysisInner() {
               const markText = r.marksAwarded > 0 ? `+${r.marksAwarded}` : String(r.marksAwarded);
 
               return (
-                <article key={r.questionId} className="m3-card overflow-hidden">
+                <article key={r.questionId} className="ui-card overflow-hidden">
                   <div className="flex items-center justify-between gap-2 border-b border-[var(--outline-variant)] px-3.5 py-2.5">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-mono text-sm font-extrabold">Q.{r.que}</span>
