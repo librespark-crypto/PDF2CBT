@@ -107,7 +107,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
 
   return (
     <>
-      <article className="m3-card p-3.5 transition-colors">
+      <article className="ui-card p-3.5 transition-colors">
         <div className="flex items-start justify-between gap-2">
           <Link href={`/studio?id=${project.id}`} className="min-w-0 flex-1">
             <h3 className="truncate text-[15px] font-bold tracking-tight text-[var(--on-surface)]">
@@ -172,7 +172,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
         <div className="mt-3 flex items-center gap-2">
           <Link
             href={`/studio?id=${project.id}`}
-            className="m3-btn m3-btn-outline h-10 min-h-0 flex-1 px-3 text-[12.5px]"
+            className="ui-btn ui-btn-outline h-10 min-h-0 flex-1 px-3 text-[12.5px]"
           >
             <Edit3 className="h-3.5 w-3.5" />
             Edit Studio
@@ -180,7 +180,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
           {qCount > 0 ? (
             <Link
               href={`/cbt?id=${project.id}`}
-              className="m3-btn m3-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
+              className="ui-btn ui-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
             >
               <Play className="h-3.5 w-3.5 fill-current" />
               Attempt CBT
@@ -188,7 +188,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
           ) : (
             <Link
               href={`/studio?id=${project.id}&step=crop`}
-              className="m3-btn m3-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
+              className="ui-btn ui-btn-tonal h-10 min-h-0 flex-1 px-3 text-[12.5px]"
             >
               Crop PDF
             </Link>
@@ -211,7 +211,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
               <button
                 type="button"
                 onClick={() => setConfirmDelete(false)}
-                className="m3-btn m3-btn-outline flex-1"
+                className="ui-btn ui-btn-outline flex-1"
               >
                 Cancel
               </button>
@@ -219,7 +219,7 @@ export function ProjectCard({ project, onChanged }: ProjectCardProps) {
                 type="button"
                 disabled={Boolean(busy)}
                 onClick={handleDelete}
-                className="m3-btn m3-btn-danger flex-1"
+                className="ui-btn ui-btn-danger flex-1"
               >
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Trash2 className="h-4 w-4" />}
                 Delete

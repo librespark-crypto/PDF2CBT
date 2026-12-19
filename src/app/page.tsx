@@ -128,11 +128,11 @@ export default function HomeDashboardPage() {
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <Link href="/create" className="m3-btn m3-btn-primary h-12 px-3 text-[13.5px]">
+            <Link href="/create" className="ui-btn ui-btn-primary h-12 px-3 text-[13.5px]">
               <Plus className="h-4 w-4 stroke-[2.5]" />
               Create CBT
             </Link>
-            <label className="m3-btn m3-btn-tonal h-12 px-3 text-[13.5px]">
+            <label className="ui-btn ui-btn-tonal h-12 px-3 text-[13.5px]">
               <FileArchive className="h-4 w-4" />
               Import ZIP
               <input
@@ -169,7 +169,7 @@ export default function HomeDashboardPage() {
 
         {/* Compact 3-Column KPI Strip */}
         <section aria-label="Study overview" className="grid grid-cols-3 gap-2.5">
-          <div className="m3-card-tonal px-3 py-3 text-center">
+          <div className="ui-card-tonal px-3 py-3 text-center">
             <p className="font-mono text-[20px] font-extrabold text-[var(--on-surface)] tabular-nums">
               {submittedAttempts.length}
             </p>
@@ -177,7 +177,7 @@ export default function HomeDashboardPage() {
               Attempted
             </p>
           </div>
-          <div className="m3-card-tonal px-3 py-3 text-center">
+          <div className="ui-card-tonal px-3 py-3 text-center">
             <p className="font-mono text-[20px] font-extrabold text-[var(--on-surface)] tabular-nums">
               {projects.length}
             </p>
@@ -185,7 +185,7 @@ export default function HomeDashboardPage() {
               Saved Papers
             </p>
           </div>
-          <div className="m3-card-tonal px-3 py-3 text-center">
+          <div className="ui-card-tonal px-3 py-3 text-center">
             <p className="font-mono text-[20px] font-extrabold text-[var(--primary)] tabular-nums">
               {avgAccuracy !== null ? `${avgAccuracy}%` : '—'}
             </p>
@@ -242,7 +242,7 @@ export default function HomeDashboardPage() {
               <div className="h-32 animate-pulse rounded-[20px] bg-[var(--surface-container)]" />
             </div>
           ) : projects.length === 0 ? (
-            <div className="m3-card flex flex-col items-center p-6 text-center">
+            <div className="ui-card flex flex-col items-center p-6 text-center">
               <div className="mb-2.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--surface-container)] text-[var(--on-surface-muted)]">
                 <FolderOpen className="h-6 w-6" />
               </div>
@@ -254,7 +254,7 @@ export default function HomeDashboardPage() {
                 type="button"
                 disabled={seeding}
                 onClick={handleLoadSample}
-                className="m3-btn m3-btn-tonal mt-4 h-10 min-h-0 text-xs"
+                className="ui-btn ui-btn-tonal mt-4 h-10 min-h-0 text-xs"
               >
                 {seeding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
                 Load Sample JEE Mock
@@ -285,7 +285,7 @@ export default function HomeDashboardPage() {
           </div>
 
           {submittedAttempts.length === 0 ? (
-            <div className="m3-card-tonal flex items-center gap-3 p-4">
+            <div className="ui-card-tonal flex items-center gap-3 p-4">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--surface-container-low)] text-[var(--on-surface-muted)]">
                 <TrendingUp className="h-5 w-5" />
               </div>
@@ -301,7 +301,7 @@ export default function HomeDashboardPage() {
                   <Link
                     key={att.id}
                     href={`/analysis/view?id=${att.id}`}
-                    className="m3-card flex items-center justify-between gap-3 p-3.5 hover:bg-[var(--surface-container)]/45"
+                    className="ui-card flex items-center justify-between gap-3 p-3.5 hover:bg-[var(--surface-container)]/45"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-[14px] font-bold">{att.projectName}</p>

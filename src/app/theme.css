@@ -1,0 +1,369 @@
+/* ============================================================================
+   pdf2cbt — Design tokens & base styles
+   ----------------------------------------------------------------------------
+   Single source of truth for colour, type, spacing, radius, motion and
+   accessibility. Apple-inspired: one accent, near-monochrome surfaces,
+   generous whitespace, almost no shadows.
+
+   Light values live on :root. Dark values live on .dark, which
+   applyThemeToDocument() toggles on <html> (it also follows
+   prefers-color-scheme when the theme setting is "system"). An inline script
+   in layout.tsx applies the class before first paint so there is no flash.
+
+   Everything here is plain CSS custom properties — no runtime cost.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- Typography ------------------------------------------------------- */
+  --app-font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --app-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas,
+    'Liberation Mono', monospace;
+
+  /* Fluid type scale — hero clamps 40px → 80px */
+  --text-hero: clamp(40px, 7vw, 80px);
+  --text-display: clamp(34px, 4.6vw, 56px);
+  --text-title: clamp(28px, 3.2vw, 40px);
+  --text-headline: clamp(22px, 2.4vw, 32px);
+  --text-lead: clamp(19px, 1.5vw, 24px);
+  --text-body: 17px;
+  --text-small: 15px;
+  --text-caption: 13px;
+  --text-micro: 12px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-hero: -0.022em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: -0.01em;
+
+  --leading-hero: 1.05;
+  --leading-tight: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.5;
+
+  /* --- Surfaces --------------------------------------------------------- */
+  --bg: #ffffff;
+  --bg-subtle: #f5f5f7;
+  --bg-inverted: #000000;
+  --background: #ffffff; /* legacy alias, used by a loading state */
+
+  --desktop-backdrop: #ffffff;
+
+  --surface: #f5f5f7;
+  --surface-dim: #e5e5e7;
+  --surface-container-low: #ffffff;
+  --surface-container: #e8e8eb;
+  --surface-container-high: #d8d8dc;
+
+  /* --- Ink -------------------------------------------------------------- */
+  --ink: #1d1d1f;
+  --ink-secondary: #6e6e73;
+  --ink-tertiary: #86868b;
+  --ink-on-dark: #f5f5f7;
+  --ink-on-dark-secondary: #a1a1a6;
+
+  --on-surface: #1d1d1f;
+  --on-surface-variant: #6e6e73;
+  --on-surface-muted: #86868b;
+
+  --outline: #86868b;
+  --outline-variant: #d2d2d7;
+
+  /* --- Accent: exactly one --------------------------------------------- */
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-active: #006edb;
+  --accent-on-dark: #2997ff;
+  --accent-soft: rgba(0, 113, 227, 0.1);
+  --on-accent: #ffffff;
+
+  /* Legacy aliases — same single accent */
+  --primary: #0071e3;
+  --on-primary: #ffffff;
+  --primary-container: #e8f1fd;
+  --on-primary-container: #0060c4;
+
+  --secondary: #0071e3;
+  --on-secondary: #ffffff;
+  --secondary-container: #e8f1fd;
+  --on-secondary-container: #0060c4;
+
+  /* --- Semantic --------------------------------------------------------- */
+  --success: #1b8754;
+  --on-success: #ffffff;
+  --success-container: #e6f6ec;
+  --on-success-container: #0f5132;
+
+  --error: #d70015;
+  --on-error: #ffffff;
+  --error-container: #fdecec;
+  --on-error-container: #8a1119;
+
+  --warning: #9a6700;
+  --on-warning: #ffffff;
+  --warning-container: #fdf3dc;
+  --on-warning-container: #7a4b00;
+
+  --review: #6d28d9;
+  --on-review: #ffffff;
+  --review-container: #f1e9fc;
+  --on-review-container: #4c1d95;
+
+  --neutral-chip: #e8e8eb;
+  --on-neutral-chip: #3a3a3c;
+
+  /* --- JSON syntax ------------------------------------------------------ */
+  --syntax-key: #9b2c6e;
+  --syntax-string: #0f766e;
+  --syntax-number: #b45309;
+  --syntax-boolean: #6d28d9;
+  --syntax-null: #ba1a1a;
+
+  /* --- Hairlines & depth (shadows stay almost absent) ------------------- */
+  --hairline: rgba(0, 0, 0, 0.1);
+  --hairline-strong: rgba(0, 0, 0, 0.16);
+  --scrim: rgba(0, 0, 0, 0.4);
+
+  --shadow-hairline: 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.05);
+
+  /* --- Radius ----------------------------------------------------------- */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --radius-pill: 980px;
+
+  /* --- Spacing & layout -------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 17px;
+  --space-5: 21px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  --section-y: clamp(96px, 11vw, 160px);
+  --content-max: 1080px;
+  --content-narrow: 720px;
+  --nav-height: 48px;
+  --gutter: 24px;
+
+  /* --- Motion (200–300ms ease) ------------------------------------------ */
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #000000;
+  --bg-subtle: #000000;
+  --bg-inverted: #ffffff;
+  --background: #000000;
+
+  --desktop-backdrop: #000000;
+
+  --surface: #000000;
+  --surface-dim: #0a0a0b;
+  --surface-container-low: #1d1d1f;
+  --surface-container: #2c2c2e;
+  --surface-container-high: #3a3a3c;
+
+  --ink: #f5f5f7;
+  --ink-secondary: #a1a1a6;
+  --ink-tertiary: #86868b;
+  --ink-on-dark: #f5f5f7;
+  --ink-on-dark-secondary: #a1a1a6;
+
+  --on-surface: #f5f5f7;
+  --on-surface-variant: #a1a1a6;
+  --on-surface-muted: #86868b;
+
+  --outline: #6e6e73;
+  --outline-variant: #38383a;
+
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --accent-active: #006edb;
+  --accent-on-dark: #2997ff;
+  --accent-soft: rgba(41, 151, 255, 0.16);
+  --on-accent: #ffffff;
+
+  --primary: #0071e3;
+  --on-primary: #ffffff;
+  --primary-container: #00304f;
+  --on-primary-container: #7cbcff;
+
+  --secondary: #0071e3;
+  --on-secondary: #ffffff;
+  --secondary-container: #00304f;
+  --on-secondary-container: #7cbcff;
+
+  --success: #30d158;
+  --on-success: #04381c;
+  --success-container: #0a2e19;
+  --on-success-container: #7ee2a8;
+
+  --error: #ff453a;
+  --on-error: #450a0a;
+  --error-container: #3a1214;
+  --on-error-container: #ff9c97;
+
+  --warning: #ffd60a;
+  --on-warning: #3a2b00;
+  --warning-container: #33290a;
+  --on-warning-container: #ffd98a;
+
+  --review: #bf5af2;
+  --on-review: #2a0b4a;
+  --review-container: #2a1240;
+  --on-review-container: #d9b8ff;
+
+  --neutral-chip: #2c2c2e;
+  --on-neutral-chip: #d2d2d7;
+
+  --syntax-key: #ff7ab2;
+  --syntax-string: #6ee7b7;
+  --syntax-number: #fcd34d;
+  --syntax-boolean: #c4b5fd;
+  --syntax-null: #fca5a5;
+
+  --hairline: rgba(255, 255, 255, 0.14);
+  --hairline-strong: rgba(255, 255, 255, 0.22);
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --shadow-hairline: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--on-surface);
+  font-family: var(--app-font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  letter-spacing: var(--tracking-normal);
+  overscroll-behavior-y: contain;
+}
+
+body {
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (max-width: 639px) {
+  html,
+  body {
+    background-color: var(--surface);
+  }
+}
+
+/* Visible, consistent focus ring everywhere (accessibility). */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+.dark :focus-visible {
+  outline-color: var(--accent-on-dark);
+}
+
+/* Keyboard users get the ring; pointer users do not. */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--on-surface);
+}
+
+/* ==========================================================================
+   Scroll reveal — fade + slight translate-up
+   ========================================================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-y, 16px), 0);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ==========================================================================
+   Accessibility preferences
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --hairline: rgba(0, 0, 0, 0.28);
+    --outline-variant: #86868b;
+    --ink-secondary: #3a3a3c;
+    --ink-tertiary: #49494d;
+  }
+
+  .dark {
+    --hairline: rgba(255, 255, 255, 0.35);
+    --outline-variant: #86868b;
+    --ink-secondary: #d2d2d7;
+    --ink-tertiary: #b0b0b5;
+  }
+}

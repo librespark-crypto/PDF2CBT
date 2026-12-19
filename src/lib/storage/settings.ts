@@ -3,7 +3,8 @@ import type { AppSettings } from '../pdf2cbt/types';
 const SETTINGS_KEY = 'pdf2cbt-android-studio-settings-v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'light',
+  // Follow the OS preference unless the user picks a theme explicitly.
+  theme: 'system',
   invertImagesInDarkExam: true,
   cropRenderScale: 2,
   defaultCropTool: 'crop',
@@ -92,6 +93,6 @@ export function applyThemeToDocument(theme: AppSettings['theme']): void {
   root.classList.toggle('dark', shouldDark);
   const metaTheme = document.querySelector('meta[name="theme-color"]');
   if (metaTheme) {
-    metaTheme.setAttribute('content', shouldDark ? '#111318' : '#3F51B5');
+    metaTheme.setAttribute('content', shouldDark ? '#000000' : '#FFFFFF');
   }
 }

@@ -131,7 +131,7 @@ function ProjectStudioInner() {
         <p className="text-sm text-[var(--on-surface-muted)]">
           This CBT project may have been deleted from local browser storage.
         </p>
-        <Link href="/tests" className="m3-btn m3-btn-primary mt-2">
+        <Link href="/tests" className="ui-btn ui-btn-primary mt-2">
           Back to My Tests
         </Link>
       </div>

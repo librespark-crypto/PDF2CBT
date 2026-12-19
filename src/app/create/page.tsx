@@ -269,7 +269,7 @@ export default function CreateCbtPage() {
     <MobileShell title="Create CBT" subtitle="Upload PDF, ZIP, or pdf2cbt JSON">
       <div className="space-y-4">
         {busyStage && (
-          <div className="m3-card-tonal space-y-2 border border-[var(--primary)]/30 p-4">
+          <div className="ui-card-tonal space-y-2 border border-[var(--primary)]/30 p-4">
             <div className="flex items-center justify-between text-[13px] font-semibold">
               <span className="inline-flex items-center gap-2">
                 <Loader2 className="h-4 w-4 animate-spin text-[var(--primary)]" />
@@ -287,7 +287,7 @@ export default function CreateCbtPage() {
         )}
 
         {/* Primary Upload Dropzone: Question Paper PDF */}
-        <section className="m3-card space-y-3 p-4">
+        <section className="ui-card space-y-3 p-4">
           <h2 className="text-[14.5px] font-bold">1. Source Files</h2>
 
           {pdfFile ? (
@@ -386,7 +386,7 @@ export default function CreateCbtPage() {
         </section>
 
         {/* Test Configuration */}
-        <section className="m3-card space-y-3.5 p-4">
+        <section className="ui-card space-y-3.5 p-4">
           <h2 className="text-[14.5px] font-bold">2. Test Details &amp; Marking</h2>
 
           <div>
@@ -509,7 +509,7 @@ export default function CreateCbtPage() {
             type="button"
             disabled={Boolean(busyStage)}
             onClick={handleCreateProject}
-            className="m3-btn m3-btn-primary mt-1 h-12 w-full text-[14.5px]"
+            className="ui-btn ui-btn-primary mt-1 h-12 w-full text-[14.5px]"
           >
             Create &amp; Open Cropping Studio
             <ArrowRight className="h-4 w-4" />
@@ -517,7 +517,7 @@ export default function CreateCbtPage() {
         </section>
 
         {/* Import Existing pdf2cbt ZIP */}
-        <section className="m3-card p-4">
+        <section className="ui-card p-4">
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <h2 className="text-[14px] font-bold">Have an existing pdf2cbt ZIP?</h2>
@@ -525,7 +525,7 @@ export default function CreateCbtPage() {
                 Imports pre-generated PNG archives or questions.pdf archives straight into an editable project.
               </p>
             </div>
-            <label className="m3-btn m3-btn-tonal h-10 min-h-0 shrink-0 px-3.5 text-xs">
+            <label className="ui-btn ui-btn-tonal h-10 min-h-0 shrink-0 px-3.5 text-xs">
               <FileArchive className="h-4 w-4" />
               Import ZIP
               <input
@@ -543,7 +543,7 @@ export default function CreateCbtPage() {
         </section>
 
         {/* Try Built-In Sample Material */}
-        <section className="m3-card-tonal space-y-2.5 p-4">
+        <section className="ui-card-tonal space-y-2.5 p-4">
           <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[var(--on-surface-muted)]">
             <Sparkles className="h-3.5 w-3.5 text-[var(--secondary)]" />
             Quick Offline Sandbox
@@ -553,7 +553,7 @@ export default function CreateCbtPage() {
               type="button"
               disabled={Boolean(busyStage)}
               onClick={handleCreateBlankWithSamplePdf}
-              className="m3-btn m3-btn-outline h-11 min-h-0 w-full justify-start px-3.5 text-[12.5px]"
+              className="ui-btn ui-btn-outline h-11 min-h-0 w-full justify-start px-3.5 text-[12.5px]"
             >
               <FileText className="h-4 w-4 text-[var(--primary)]" />
               Open Sample 3-Page JEE PDF (Try Auto-Detect &amp; Crop)
@@ -562,7 +562,7 @@ export default function CreateCbtPage() {
               type="button"
               disabled={Boolean(busyStage)}
               onClick={handleCreatePreCroppedDemo}
-              className="m3-btn m3-btn-outline h-11 min-h-0 w-full justify-start px-3.5 text-[12.5px]"
+              className="ui-btn ui-btn-outline h-11 min-h-0 w-full justify-start px-3.5 text-[12.5px]"
             >
               <Sparkles className="h-4 w-4 text-[var(--secondary)]" />
               Create Fresh Pre-Cropped 6-Question Demo

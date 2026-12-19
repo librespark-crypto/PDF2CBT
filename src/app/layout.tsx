@@ -1,23 +1,15 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AppProvider } from '@/components/AppProvider';
 import { withBasePath } from '@/lib/basePath';
 import './globals.css';
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-jakarta',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains',
-  display: 'swap',
-});
+/**
+ * Applies the saved colour scheme before first paint so the page never
+ * flashes light when the system (or the user) prefers dark.
+ * Mirrors applyThemeToDocument() in src/lib/storage/settings.ts.
+ */
+const THEME_INIT_SCRIPT = `(function(){try{var k='pdf2cbt-android-studio-settings-v1';var s=JSON.parse(localStorage.getItem(k)||'{}');var t=s.theme||'system';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d);}catch(e){}})();`;
 
 export const metadata: Metadata = {
   title: 'pdf2cbt Studio — Offline JEE PDF-to-CBT Platform',
@@ -40,13 +32,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: 'cover',
-  themeColor: '#3F51B5',
+  themeColor: '#FFFFFF',
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className="min-h-[100dvh] antialiased overflow-x-hidden">
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <AppProvider>{children}</AppProvider>
       </body>
     </html>

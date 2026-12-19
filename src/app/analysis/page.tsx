@@ -97,7 +97,7 @@ export default function AnalyticsHubPage() {
           <div className="h-52 animate-pulse rounded-[20px] bg-[var(--surface-container)]" />
         </div>
       ) : !stats ? (
-        <div className="m3-card flex flex-col items-center p-8 text-center">
+        <div className="ui-card flex flex-col items-center p-8 text-center">
           <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--primary-container)] text-[var(--on-primary-container)]">
             <BarChart3 className="h-7 w-7" />
           </div>
@@ -105,7 +105,7 @@ export default function AnalyticsHubPage() {
           <p className="mt-1 max-w-xs text-[13px] text-[var(--on-surface-muted)]">
             Analytics are computed strictly from your real submitted tests. Attempt a mock test to view trends and subject breakdowns.
           </p>
-          <Link href="/tests" className="m3-btn m3-btn-primary mt-4">
+          <Link href="/tests" className="ui-btn ui-btn-primary mt-4">
             <Play className="h-4 w-4 fill-current" />
             Go to My Tests
           </Link>
@@ -114,23 +114,23 @@ export default function AnalyticsHubPage() {
         <div className="space-y-4">
           {/* 4 Summary Tiles */}
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="m3-card p-3.5">
+            <div className="ui-card p-3.5">
               <p className="text-[11px] font-semibold text-[var(--on-surface-muted)]">Tests Submitted</p>
               <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums">{attempts.length}</p>
             </div>
-            <div className="m3-card p-3.5">
+            <div className="ui-card p-3.5">
               <p className="text-[11px] font-semibold text-[var(--on-surface-muted)]">Avg Accuracy</p>
               <p className="mt-1 font-mono text-[22px] font-extrabold text-[var(--primary)] tabular-nums">
                 {stats.avgAcc}%
               </p>
             </div>
-            <div className="m3-card p-3.5">
+            <div className="ui-card p-3.5">
               <p className="text-[11px] font-semibold text-[var(--on-surface-muted)]">Best Score %</p>
               <p className="mt-1 font-mono text-[22px] font-extrabold text-[var(--success)] tabular-nums">
                 {Math.round(stats.bestPct)}%
               </p>
             </div>
-            <div className="m3-card p-3.5">
+            <div className="ui-card p-3.5">
               <p className="text-[11px] font-semibold text-[var(--on-surface-muted)]">Time Practiced</p>
               <p className="mt-1 font-mono text-[22px] font-extrabold tabular-nums">
                 {formatDuration(stats.totalTime)}
@@ -139,7 +139,7 @@ export default function AnalyticsHubPage() {
           </div>
 
           {/* Score vs Accuracy Bar Chart */}
-          <section className="m3-card p-4">
+          <section className="ui-card p-4">
             <h2 className="text-[14px] font-bold">Recent Tests: Score % vs Accuracy %</h2>
             <p className="mb-3 text-[11.5px] text-[var(--on-surface-muted)]">
               Up to last 8 submitted CBT sessions
@@ -167,7 +167,7 @@ export default function AnalyticsHubPage() {
 
           {/* Cumulative Subject Performance */}
           {stats.subjects.length > 0 && (
-            <section className="m3-card space-y-3 p-4">
+            <section className="ui-card space-y-3 p-4">
               <h2 className="text-[14px] font-bold">Subject-wise Cumulative Accuracy</h2>
               <div className="space-y-3">
                 {stats.subjects.map((s) => (
@@ -199,7 +199,7 @@ export default function AnalyticsHubPage() {
                 <Link
                   key={a.id}
                   href={`/analysis/view?id=${a.id}`}
-                  className="m3-card flex items-center justify-between gap-3 p-3.5"
+                  className="ui-card flex items-center justify-between gap-3 p-3.5"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-[14px] font-bold">{a.projectName}</p>

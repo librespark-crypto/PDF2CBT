@@ -475,7 +475,7 @@ function CbtEngineInner() {
         <p className="text-sm text-[var(--on-surface-muted)]">
           This test has no cropped questions yet. Crop at least one question in Studio first.
         </p>
-        <Link href={project ? `/studio?id=${project.id}` : '/'} className="m3-btn m3-btn-primary mt-2">
+        <Link href={project ? `/studio?id=${project.id}` : '/'} className="ui-btn ui-btn-primary mt-2">
           {project ? 'Open Studio' : 'Go Home'}
         </Link>
       </div>
@@ -613,7 +613,7 @@ function CbtEngineInner() {
           <button
             type="button"
             onClick={() => setPaused(false)}
-            className="m3-btn m3-btn-primary px-7"
+            className="ui-btn ui-btn-primary px-7"
           >
             <Play className="h-4 w-4 fill-current" />
             Resume Test
@@ -800,7 +800,7 @@ function CbtEngineInner() {
             )}
 
             {currentQuestion.type === 'nat' && (
-              <div className="m3-card space-y-3 p-3.5">
+              <div className="ui-card space-y-3 p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-[var(--on-surface-muted)]">
                     Numerical Answer
@@ -860,7 +860,7 @@ function CbtEngineInner() {
             )}
 
             {currentQuestion.type === 'msm' && (
-              <div className="m3-card space-y-2.5 p-3.5">
+              <div className="ui-card space-y-2.5 p-3.5">
                 <p className="text-xs font-semibold text-[var(--on-surface-muted)]">
                   Match each row with one or more columns
                 </p>
@@ -941,7 +941,7 @@ function CbtEngineInner() {
               type="button"
               disabled={currentIndex === 0}
               onClick={() => commitAndNavigate(currentIndex - 1, 'jump')}
-              className="m3-btn m3-btn-outline h-12 px-3 text-[13.5px]"
+              className="ui-btn ui-btn-outline h-12 px-3 text-[13.5px]"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
@@ -954,7 +954,7 @@ function CbtEngineInner() {
                   'save',
                 )
               }
-              className="m3-btn m3-btn-primary h-12 px-4 text-[14px]"
+              className="ui-btn ui-btn-primary h-12 px-4 text-[14px]"
             >
               {currentIndex === orderedQuestions.length - 1 ? 'Save Response' : 'Save & Next'}
               {currentIndex < orderedQuestions.length - 1 && <ChevronRight className="h-4 w-4" />}
@@ -1085,7 +1085,7 @@ function CbtEngineInner() {
             <button
               type="button"
               onClick={() => setSubmitSheetOpen(false)}
-              className="m3-btn m3-btn-outline flex-1"
+              className="ui-btn ui-btn-outline flex-1"
             >
               Keep Going
             </button>
@@ -1093,7 +1093,7 @@ function CbtEngineInner() {
               type="button"
               disabled={submitting}
               onClick={() => finalizeSubmit(false)}
-              className="m3-btn flex-[1.4] bg-[var(--success)] text-white"
+              className="ui-btn flex-[1.4] bg-[var(--success)] text-white"
             >
               {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               Confirm Submit
@@ -1151,14 +1151,14 @@ function CbtEngineInner() {
               bumpDataVersion();
               router.push('/tests');
             }}
-            className="m3-btn m3-btn-tonal w-full"
+            className="ui-btn ui-btn-tonal w-full"
           >
             Save &amp; Exit (Resume Later)
           </button>
           <button
             type="button"
             onClick={() => setExitSheetOpen(false)}
-            className="m3-btn m3-btn-outline w-full"
+            className="ui-btn ui-btn-outline w-full"
           >
             Return to Question
           </button>
